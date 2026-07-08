@@ -1,36 +1,51 @@
 <template>
-    <lightning-card title="Bus Seating Chart No MSG" icon-name="utility:table">
+    <lightning-card title="Bus Seating Chart Non-Messaging" icon-name="utility:table">
         <div class="slds-var-m-around_medium">
             <!-- Bus Graphic Layout Container -->
             <img src={luxuryBusImage} alt="Luxury Liner Layout Configuration" class="bus-graphic"/>
             
             <!-- Restored Grid Layout Box Around the Loop Container -->
+            <div class="slds-box slds-theme_default slds-m-bottom_medium metadata-card">
+                <div class="slds-grid slds-wrap slds-grid_align-spread">
+                    <div class="slds-col slds-size_1-2 slds-medium-size_1-4">
+                        <p class="slds-text-title_caps slds-text-color_weak">Bus Profile</p>
+                        <p class="slds-text-heading_small font-bold">{busName}</p> 
+                    </div>
+                    <div class="slds-col slds-size_1-2 slds-medium-size_1-4">
+                        <p class="slds-text-title_caps slds-text-color_weak">Assigned Route</p>
+                        <p class="slds-text-heading_small font-bold">{routeName}</p>
+                    </div>
+                    <div class="slds-col slds-size_1-2 slds-medium-size_1-4">
+                        <p class="slds-text-title_caps slds-text-color_weak">Departure Date</p>
+                        <p class="slds-text-heading_small font-bold">{departureDate}</p> 
+                    </div>
+                    <div class="slds-col slds-size_1-2 slds-medium-size_1-4">
+                        <p class="slds-text-title_caps slds-text-color_weak">Time Slot</p>
+                        <p class="slds-text-heading_small font-bold">{timeSlot}</p>
+                    </div>
+                </div>
+            </div>
             <div class="bus-grid slds-box slds-theme_shade">
                 <template for:each={seats} for:item="seat">
-                    <div key={seat.SeatId} class={seat.computedClass}>
-                        <!-- 1. IF THE SEAT IS BOOKED -->
-                        <template if:true={seat.isBooked}>
-                            <button 
-                                class="slds-button slds-button_neutral seat-button booked" 
-                                aria-label={seat.Name}
-                                title={seat.Name}
-                                disabled>
-                                {seat.Name}
-                            </button>
-                        </template>
+                    
+                    <!-- Individual Seat Target -->
+                    <button 
+                        key={seat.SeatId}
+                        class={seat.computedClass} 
+                        aria-label={seat.Name}
+                        title={seat.Name}
+                        disabled={seat.isBooked}
+                        data-seatid={seat.SeatId} 
+                        data-seatname={seat.Name} 
+                        onclick={handleSeatClick}>
+                        {seat.displayName}
+                    </button>
 
-                        <!-- 2. IF THE SEAT IS AVAILABLE -->
-                        <template if:false={seat.isBooked}>
-                            <button 
-                                class="slds-button slds-button_success seat-button available" 
-                                aria-label={seat.Name}
-                                title={seat.Name}
-                                data-seatid={seat.SeatId} 
-                                onclick={handleSeatClick}>
-                                {seat.Name}
-                            </button>
-                        </template>
-                    </div>
+                    <!-- Aisle Spacer Entry -->
+                    <template if:true={seat.isAisleLeft}>
+                        <div key={seat.SeatId} class="aisle-spacer"></div>
+                    </template>
+
                 </template>
             </div>
         </div>
