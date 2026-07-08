@@ -51,8 +51,8 @@ export default class BusSeatChartNoMsg extends LightningElement {
     @wire(getSeatsForScheduleRun, { busId: '$txtBusID', routeScheduleId: '$txtChosenRouteID' })
     wiredSeats({ error, data }) {
         if (data) {
-            console.log('--- DATA ARRIVED FROM APEX ---');
-            console.log(JSON.stringify(data));
+            // console.log('--- DATA ARRIVED FROM APEX ---');
+            // console.log(JSON.stringify(data));
             this.rawSeats = data;
             this.error = undefined;
         } else if (error) {
@@ -78,9 +78,9 @@ export default class BusSeatChartNoMsg extends LightningElement {
                                     seat.status === 'Booked';
 
             // 0 - Checking the  seat naming convention
-            if (seat.Name.endsWith('0A') || seat.Name.endsWith('0B')) {
-                console.log('Inspection for Seat ' + seat.Name + ':', JSON.stringify(seat));    
-            }
+            // if (seat.Name.endsWith('0A') || seat.Name.endsWith('0B')) {
+            //     console.log('Inspection for Seat ' + seat.Name + ':', JSON.stringify(seat));    
+            // }
             // 1. Extract just the short name (e.g., "Bus-0019-0A" becomes "0A")
             let shortDisplayName = seat.Name;
             let trueSeatLetter = '';
@@ -124,7 +124,7 @@ export default class BusSeatChartNoMsg extends LightningElement {
         const firstSeatName = this.rawSeats[0].Name;
         if (firstSeatName && firstSeatName.includes('-')) {
             const parsedName = firstSeatName.substring(0, firstSeatName.lastIndexOf('-'));
-            console.log(`--- busName Getter Success! The Bus Name is: ${parsedName} ---`);
+            //console.log(`--- busName Getter Success! The Bus Name is: ${parsedName} ---`);
             return parsedName;
         }
         return firstSeatName;
