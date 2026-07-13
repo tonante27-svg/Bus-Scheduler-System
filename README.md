@@ -1,18 +1,19 @@
-# Salesforce DX Project: Next Steps
+# Flroida Bus Tours Project
 
-Now that you’ve created a Salesforce DX project, what’s next? Here are some documentation resources to get you started.
+A collection of Lightning Web Components and Apex classes that care used for a Tour Bus Maintenance feature but also features:
+1.	Route Creation admin process 
+2.	Creation Scheduler admin process 
+3.	Ticketing process for passengers (contacts).
 
-## How Do You Plan to Deploy Your Changes?
+The components for the Route Creation, and Ticket master process will be used to skin the screen elements in the flow - Bus Route Internal Agent Wizard.
+The flow - Bus Route Schedule Created from Existing Bus Routes - automatically creates 3 new route schedules records per each route record for Furday to Sunday each with the following time slots:
+1.	9:00 AM
+2.	11:00 am 
+3.	1:00 pm
+4.	3:00 pm
+5.	5:00 pm
+   
+The Components for the Florida Bus Tour Maintenance app and the Bus Route Internal Agent Wizard flow will be accessible  only by designator user (usually the Salesforce Administrator).
 
-Do you want to deploy a set of changes, or create a self-contained application? Choose a [development model](https://developer.salesforce.com/tools/vscode/en/user-guide/development-models).
 
-## Configure Your Salesforce DX Project
 
-The `sfdx-project.json` file contains useful configuration information for your project. See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm) in the _Salesforce DX Developer Guide_ for details about this file.
-
-## Read All About It
-
-- [Salesforce Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
-- [Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference.htm)
