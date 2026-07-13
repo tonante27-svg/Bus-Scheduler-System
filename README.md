@@ -1,4 +1,4 @@
-# Flroida Bus Tours Project
+# Florida Bus Tours Project
 
 A collection of Lightning Web Components and Apex classes that care used for a Tour Bus Maintenance feature but also features:
 1.	Route Creation admin process 
