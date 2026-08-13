@@ -180,7 +180,6 @@ This approach demonstrates how Salesforce Flow and LWC can be combined:
                        │
                  Business Process
 
-
 ---
 
 ## ⚙️ Apex Development
@@ -237,7 +236,13 @@ The project has also been evaluated using Salesforce's automated code-analysis r
 
 ## 📸 Application Screenshots
 
-Screenshots are included to demonstrate the application from an end-user perspective.
+### Bus Mainenance
+
+_Add screenshot of generated Route Schedule records here._
+
+> Administrative interface used to create new buses or check the repair status of existing buses.
+
+---
 
 ### Route Creation
 
@@ -322,8 +327,6 @@ Screen Flow development
 Scheduled Flow automation
 Apex development
 Apex testing
-Enterprise Apex patterns
-Unit of Work
 Salesforce security concepts
 Separation of business logic and data operations
 Git feature-branch development
