@@ -1,0 +1,62 @@
+<template>
+    <lightning-card title="Bus Seating Chart Non-Messaging" icon-name="utility:table">
+        <div class="slds-var-m-around_medium">
+            <!-- Bus Graphic Layout Container -->
+            <img src={luxuryBusImage} alt="Luxury Liner Layout Configuration" class="bus-graphic"/>
+            
+            <!-- Restored Grid Layout Box Around the Loop Container -->
+            <div class="slds-box slds-theme_default slds-m-bottom_medium metadata-card">
+                <div class="slds-grid slds-wrap slds-grid_align-spread">
+                    <div class="slds-col slds-size_1-2 slds-medium-size_1-4">
+                        <p class="slds-text-title_caps slds-text-color_weak">Bus Profile</p>
+                        <p class="slds-text-heading_small font-bold">{busName}</p> 
+                    </div>
+                    <div class="slds-col slds-size_1-2 slds-medium-size_1-4">
+                        <p class="slds-text-title_caps slds-text-color_weak">Assigned Route</p>
+                        <p class="slds-text-heading_small font-bold">{routeName}</p>
+                    </div>
+                    <div class="slds-col slds-size_1-2 slds-medium-size_1-4">
+                        <p class="slds-text-title_caps slds-text-color_weak">Departure Date</p>
+                        <p class="slds-text-heading_small font-bold">{dateChosenDeparture}</p> 
+                    </div>
+                    <div class="slds-col slds-size_1-2 slds-medium-size_1-4">
+                        <p class="slds-text-title_caps slds-text-color_weak">Time Slot</p>
+                        <p class="slds-text-heading_small font-bold">{txtChosenTime}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bus-grid slds-box slds-theme_shade">
+                <template for:each={seats} for:item="seat">
+                    
+                    <!-- Individual Seat Target -->
+                    <button 
+                        key={seat.SeatId}
+                        class={seat.computedClass} 
+                        aria-label={seat.Name}
+                        title={seat.Name}
+                        disabled={seat.isBooked}
+                        data-seatid={seat.SeatId} 
+                        data-seatname={seat.Name} 
+                        onclick={handleSeatClick}>
+                        {seat.displayName}
+                    </button>
+
+                    <!-- Aisle Spacer Entry -->
+                    <template if:true={seat.isAisleLeft}>
+                        <div key={seat.SeatId} class="aisle-spacer"></div>
+                    </template>
+
+                </template>
+            </div>
+        </div>
+
+        <!-- Independent Error Display Section at Card Bottom -->
+        <div class="slds-var-m-around_medium">
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-var-m-top_medium">
+                    <strong>Backend Apex Error:</strong> {error.body.message}
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
