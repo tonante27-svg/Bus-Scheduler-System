@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Reports and issue with the creation of look-ahead Bus Schedules.</description>
+        <name>Send_Email_to_System_Admin</name>
+        <label>Send Email to System Admin</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recipientAddresses</name>
+            <value/>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <stringValue>DefaultWorkflowUser</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <stringValue>emiliosilva181@gmail.com</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>composeEmailContent</name>
+            <value>
+                <stringValue>True</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <stringValue>Issue with Bus Schedule Insertions</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <stringValue>&lt;p&gt;&lt;span style=&quot;color: rgb(211, 17, 17);&quot;&gt;There seems to have been a DML problem when creating the new bus schedule records . Please investigate.&lt;/span&gt;&lt;/p&gt;</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+    </actionCalls>
+    <apiVersion>67.0</apiVersion>
+    <assignments>
+        <description>Creates all 5 of Next Sunday&apos;s records with their 5 respective  time choices</description>
+        <name>Assign_Next_Sunday_Route_Info_to_Schedule</name>
+        <label>Assign Next Sunday Route Info to Schedule</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>objBusRouteSched.Departure_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>f_NextSundayTargetDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>objBusRouteSched.Route__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Over_Bus_Route_Parents.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>objBusRouteSched.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Not Started</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>objBusRouteSched.Time_Choice__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Over_Time_Choices</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>collBusSchedules</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>objBusRouteSched</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Over_Time_Choices</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Creates all 5 Friday  records with their 5 respective time choices.</description>
+        <name>Assign_Route_Info_to_Scheduler</name>
+        <label>Assign Friday Route Info to Scheduler</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>objBusRouteSched.Departure_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>f_FridayTargetDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>objBusRouteSched.Route__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Over_Bus_Route_Parents.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>objBusRouteSched.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Not Started</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>objBusRouteSched.Time_Choice__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Over_Time_Choices</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>collBusSchedules</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>objBusRouteSched</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_Saturday_Route_Info_to_Schedule</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Creates all 5 Saturday records with their 5 respective  time choices</description>
+        <name>Assign_Saturday_Route_Info_to_Schedule</name>
+        <label>Assign Saturday Route Info to Schedule</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>objBusRouteSched.Departure_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>f_SaturdayTargetDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>objBusRouteSched.Route__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Over_Bus_Route_Parents.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>objBusRouteSched.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Not Started</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>objBusRouteSched.Time_Choice__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Over_Time_Choices</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>collBusSchedules</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>objBusRouteSched</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_Next_Sunday_Route_Info_to_Schedule</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Load_Time_Slots_for_Schedules</name>
+        <label>Load Time Slots for Schedules</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>collTimeChoices</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>9:00 AM</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>collTimeChoices</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>11:00 AM</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>collTimeChoices</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>1:00 PM</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>collTimeChoices</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>3:00 PM</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>collTimeChoices</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>5:00 PM</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Bus_Routes_to_Create_Bus_Schedules</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>Verify if we have ld schedules from last week that needs to be deleted.</description>
+        <name>Are_There_Old_Schedules_for_Deletion</name>
+        <label>Are There Old Schedules for Deletion ?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Load_Time_Slots_for_Schedules</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No, Continue</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Old_Schedules_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>collDeleteScheds</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>collDeleteScheds</leftValueReference>
+                <operator>IsEmpty</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Delete_Last_Weekend_schedules</targetReference>
+            </connector>
+            <label>Yes Old Schedules Found</label>
+        </rules>
+    </decisions>
+    <description>Automatically Creates Bus Route Schedules for 3-day weekends (For Ticket Master): 
+DEBUG: Need to add the 5 time choices - (This may be why nothing was created)</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Scheduling date for Friday on new Bus Route Schedules</description>
+        <name>f_FridayTargetDate</name>
+        <dataType>Date</dataType>
+        <expression>{!$Flow.CurrentDate} +5</expression>
+    </formulas>
+    <formulas>
+        <description>Scheduling date for next Sunday on new Bus Route Schedules (We  auto-sched on Sunday 11:00 pm</description>
+        <name>f_NextSundayTargetDate</name>
+        <dataType>Date</dataType>
+        <expression>{!$Flow.CurrentDate} + 7</expression>
+    </formulas>
+    <formulas>
+        <description>Scheduling date for Saturday on new Bus Route Schedules</description>
+        <name>f_SaturdayTargetDate</name>
+        <dataType>Date</dataType>
+        <expression>{!$Flow.CurrentDate}+6</expression>
+    </formulas>
+    <interviewLabel>Bus Route Schedule Created from Existing Bus Routes {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Bus Route Schedule Created from Existing Bus Routes</label>
+    <loops>
+        <name>Loop_Over_Bus_Route_Parents</name>
+        <label>Loop Over Bus Route Parents</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Get_Bus_Routes_to_Create_Bus_Schedules</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Loop_Over_Time_Choices</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Create_the_3_Day_Bus_Route_Schedules</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Loop_Over_Time_Choices</name>
+        <label>Loop Over Time Choices</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>collTimeChoices</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_Route_Info_to_Scheduler</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Loop_Over_Bus_Route_Parents</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <description>We should have 15 schedules from Friday to Sunday.</description>
+        <name>Create_the_3_Day_Bus_Route_Schedules</name>
+        <label>Create the 3-Day Bus Route Schedules</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <faultConnector>
+            <targetReference>Send_Email_to_System_Admin</targetReference>
+        </faultConnector>
+        <inputReference>collBusSchedules</inputReference>
+    </recordCreates>
+    <recordDeletes>
+        <name>Delete_Last_Weekend_schedules</name>
+        <label>Delete Last Weekend schedules</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Load_Time_Slots_for_Schedules</targetReference>
+        </connector>
+        <inputReference>collDeleteScheds</inputReference>
+    </recordDeletes>
+    <recordLookups>
+        <description>Creating 3 Schedules p[er week for the ticket maset - Friday, Saturday, and Sunday</description>
+        <name>Get_Bus_Routes_to_Create_Bus_Schedules</name>
+        <label>Get Bus Routes to Create Bus Schedules</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_Over_Bus_Route_Parents</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Route_in_Service__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Bus_Route__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Are_There_Old_Schedules_for_Deletion</targetReference>
+        </connector>
+        <schedule>
+            <dayOfMonthToRun>0</dayOfMonthToRun>
+            <frequency>Weekly</frequency>
+            <frequencyNumber>0</frequencyNumber>
+            <startDate>2026-07-05</startDate>
+            <startTime>12:30:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Obsolete</status>
+    <variables>
+        <description>A List fobuss schedules for 3-day weekend of Tours.</description>
+        <name>collBusSchedules</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Bus_Route_Schedule__c</objectType>
+    </variables>
+    <variables>
+        <description>Deletes Route Schedules from the previous weekend</description>
+        <name>collDeleteScheds</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Bus_Route_Schedule__c</objectType>
+    </variables>
+    <variables>
+        <description>Slickest way of adding time choices for all 3-day weekend Bus Route Schedulers during their creation.</description>
+        <name>collTimeChoices</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>I Used as away to create individual  BRS records and add them to the collBusRouteSched list</description>
+        <name>objBusRouteSched</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Bus_Route_Schedule__c</objectType>
+    </variables>
+</Flow>
