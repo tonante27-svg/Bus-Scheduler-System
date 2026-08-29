@@ -17,6 +17,7 @@ The application is organized around three primary business processes:
 1. **Route Creation** — Administrative process for creating and managing bus routes.
 2. **Route Scheduling** — Automated process for generating scheduled trips from existing bus routes.
 3. **Passenger Ticketing** — Guided ticketing process used by ticket agents to schedule passengers on available routes.
+4. **Bus Maintenance** — Process to determine the availability and outages of buses in the fleet.
    
 The application uses Lightning Web Components to provide customized user interfaces within Salesforce Flow, allowing the standard Flow experience to be tailored to the requirements of the transportation business.
 
